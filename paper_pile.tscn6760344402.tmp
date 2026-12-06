@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://lug537ho3lvf"]
+
+[ext_resource type="Script" uid="uid://cja8p5i6jcsjj" path="res://paper_pile.gd" id="1_n2t0y"]
+
+[node name="PaperPile" type="Node2D" unique_id=1454791791]
+script = ExtResource("1_n2t0y")

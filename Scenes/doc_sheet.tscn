@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bpn506cc1h70a"]
+
+[ext_resource type="Script" uid="uid://bu7x6lyq5r88p" path="res://Scripts/doc_sheet.gd" id="1_flx7r"]
+[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="2_lbp2g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajbqf"]
+size = Vector2(109, 234)
+
+[node name="DocSheet" type="Area2D" unique_id=947180751]
+script = ExtResource("1_flx7r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1037366062]
+scale = Vector2(1, 1.875)
+texture = ExtResource("2_lbp2g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=899877673]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_ajbqf")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

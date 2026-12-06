@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://lug537ho3lvf"]
+
+[ext_resource type="Script" uid="uid://cja8p5i6jcsjj" path="res://Scripts/paper_pile.gd" id="1_n2t0y"]
+[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="2_4wyvt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2t0y"]
+size = Vector2(89, 99)
+
+[node name="PaperPile" type="Node2D" unique_id=1454791791]
+script = ExtResource("1_n2t0y")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=51315429]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1007469531]
+shape = SubResource("RectangleShape2D_n2t0y")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=412644276]
+scale = Vector2(0.2734375, 1)
+texture = ExtResource("2_4wyvt")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
