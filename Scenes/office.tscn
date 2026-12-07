@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dh0p0nah5gwb6"]
+
+[ext_resource type="Script" uid="uid://gxcbh1303nap" path="res://Scripts/office.gd" id="1_cumm5"]
+[ext_resource type="PackedScene" uid="uid://lug537ho3lvf" path="res://Scenes/paper_pile.tscn" id="2_2jlrf"]
+[ext_resource type="PackedScene" uid="uid://c8nn3e52ydx80" path="res://Scenes/da_fon.tscn" id="3_7xo7e"]
+[ext_resource type="PackedScene" uid="uid://btce0oabcfihr" path="res://Scenes/printer.tscn" id="4_eqlnk"]
+
+[node name="Office" type="Node2D" unique_id=804847829]
+script = ExtResource("1_cumm5")
+
+[node name="PaperPile" parent="." unique_id=1454791791 instance=ExtResource("2_2jlrf")]
+position = Vector2(123, 376)
+
+[node name="DaFon" parent="." unique_id=1380219836 instance=ExtResource("3_7xo7e")]
+position = Vector2(935, 715)
+
+[node name="Printer" parent="." unique_id=320894439 instance=ExtResource("4_eqlnk")]
+position = Vector2(1116, 82)

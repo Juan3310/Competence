@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://btce0oabcfihr"]
+
+[ext_resource type="Script" uid="uid://cac42gotupo27" path="res://Scripts/printer.gd" id="1_di2n8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4el5p"]
+size = Vector2(72, 164)
+
+[node name="Printer" type="Area2D" unique_id=320894439]
+collision_mask = 2
+script = ExtResource("1_di2n8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=617025172]
+shape = SubResource("RectangleShape2D_4el5p")
+
+[node name="PrintingTime" type="Timer" parent="." unique_id=936428171]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

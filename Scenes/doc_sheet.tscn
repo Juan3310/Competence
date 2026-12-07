@@ -4,9 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="2_lbp2g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajbqf"]
-size = Vector2(109, 234)
+size = Vector2(127.97949, 111.5)
 
 [node name="DocSheet" type="Area2D" unique_id=947180751]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_flx7r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1037366062]
@@ -14,8 +16,9 @@ scale = Vector2(1, 1.875)
 texture = ExtResource("2_lbp2g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=899877673]
-position = Vector2(-0.5, -2)
 shape = SubResource("RectangleShape2D_ajbqf")
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

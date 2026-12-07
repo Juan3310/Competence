@@ -7,6 +7,9 @@ var follow : bool = false
 var isStamped : bool = false
 var done : bool = false
 
+var z_idx : int = 0
+var disabled : bool
+
 func _ready() -> void:
 	pass
 
@@ -15,10 +18,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	mousePos = get_global_mouse_position()
 	
-	if Input.is_action_pressed("Lclick"):
+	if Input.is_action_pressed("Lclick") and !disabled:
 		if mouseTouchin:
 			follow = true
-		
+			get_parent().move_child(self, get_parent().get_children().size() - 1)
+			
 			if Input.is_action_just_pressed("Eaction") and Variables.isRightHandEn:
 				if not isStamped:
 					isStamped = true
@@ -42,12 +46,20 @@ func _process(delta: float) -> void:
 		done = false
 
 func _on_mouse_entered() -> void:
-	mouseTouchin = true
+	if not Input.is_action_pressed("Lclick"):
+		mouseTouchin = true
 
 func _on_mouse_exited() -> void:
 	mouseTouchin = false
 
 
 func _on_area_entered(area: Area2D) -> void:
-	area.allow = false
-	
+	if get_index() < area.get_index():
+		disabled = true
+	else:
+		disabled = false
+
+
+
+func _on_area_exited(area: Area2D) -> void:
+	disabled = false

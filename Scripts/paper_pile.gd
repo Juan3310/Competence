@@ -9,7 +9,8 @@ var i = RandomNumberGenerator.new()
 
 func _ready() -> void:
 	i.randomize()
-	i = 15
+	i = 7
+
 	var doc = docs.instantiate()
 	doc.global_position = self.global_position
 	get_parent().add_child.call_deferred(doc)
@@ -18,9 +19,8 @@ func _ready() -> void:
 	
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if mouseTouchin and Input.is_action_just_pressed("Lclick") and i > 0 and currDoc.isStamped == true:
+func _process(_delta: float) -> void:
+	if mouseTouchin and Input.is_action_just_pressed("Lclick") and i > 0:
 		var doc = docs.instantiate()
 		doc.global_position = self.global_position
 		get_parent().add_child(doc)
