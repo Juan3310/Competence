@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8nn3e52ydx80"]
+
+[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="1_24l7i"]
+[ext_resource type="Script" uid="uid://b4o3uefeyqsvw" path="res://Scripts/da_fon.gd" id="1_w7i4k"]
+
+[node name="DaFon" type="Node2D" unique_id=1380219836]
+script = ExtResource("1_w7i4k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1115797036]
+scale = Vector2(0.546875, 1)
+texture = ExtResource("1_24l7i")
+
+[node name="SpamsCD" type="Timer" parent="." unique_id=1303086108]
+one_shot = true
+
+[node name="CallDur" type="Timer" parent="." unique_id=1658322453]
+wait_time = 3.0
+one_shot = true

@@ -18,11 +18,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("Lclick"):
 		if mouseTouchin:
 			follow = true
-			
-			if Input.is_action_just_pressed("Eaction"):
+		
+			if Input.is_action_just_pressed("Eaction") and Variables.isRightHandEn:
 				if not isStamped:
 					isStamped = true
-				print(true)
 	else:
 		follow = false
 		
@@ -50,5 +49,5 @@ func _on_mouse_exited() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-		pass
+	area.allow = false
 	
