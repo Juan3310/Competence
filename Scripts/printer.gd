@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 			get_parent().add_child(doc)
 			printTimer.stop()
 			
-	if Input.is_action_just_pressed("Raction") and Variables.isRightHandEn:
+	if (Input.is_action_just_pressed("Raction") and Variables.isRightHandEn) or (Input.is_action_just_pressed("Waction") and Variables.isThirdHandEn):
 		if canPrint and !item.isStamped:
 			printTimer.start()
 

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://lug537ho3lvf" path="res://Scenes/paper_pile.tscn" id="2_2jlrf"]
 [ext_resource type="PackedScene" uid="uid://c8nn3e52ydx80" path="res://Scenes/da_fon.tscn" id="3_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://btce0oabcfihr" path="res://Scenes/printer.tscn" id="4_eqlnk"]
+[ext_resource type="PackedScene" uid="uid://dt58clpfgfbo5" path="res://Scenes/laptop.tscn" id="5_2jlrf"]
 
 [node name="Office" type="Node2D" unique_id=804847829]
 script = ExtResource("1_cumm5")
@@ -16,3 +17,6 @@ position = Vector2(935, 715)
 
 [node name="Printer" parent="." unique_id=320894439 instance=ExtResource("4_eqlnk")]
 position = Vector2(1116, 82)
+
+[node name="Laptop" parent="." unique_id=1118389536 instance=ExtResource("5_2jlrf")]
+position = Vector2(579, 146)

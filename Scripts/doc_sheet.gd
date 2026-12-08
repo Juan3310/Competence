@@ -14,16 +14,15 @@ func _ready() -> void:
 	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	mousePos = get_global_mouse_position()
 	
-	if Input.is_action_pressed("Lclick") and !disabled:
+	if Input.is_action_pressed("Lclick") and !disabled and Variables.isLeftHandEn:
 		if mouseTouchin:
 			follow = true
 			get_parent().move_child(self, get_parent().get_children().size() - 1)
 			
-			if Input.is_action_just_pressed("Eaction") and Variables.isRightHandEn:
+			if (Input.is_action_just_pressed("Eaction") and Variables.isRightHandEn) or (Input.is_action_just_pressed("Qaction") and Variables.isThirdHandEn):
 				if not isStamped:
 					isStamped = true
 	else:

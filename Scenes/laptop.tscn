@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dt58clpfgfbo5"]
+
+[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="1_63bx0"]
+[ext_resource type="Script" uid="uid://120xqjw4e2lw" path="res://Scripts/laptop.gd" id="1_bqs7m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqs7m"]
+size = Vector2(248, 54)
+
+[node name="Laptop" type="Node2D" unique_id=1118389536]
+script = ExtResource("1_bqs7m")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=49128433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=270805240]
+position = Vector2(0, 27)
+shape = SubResource("RectangleShape2D_bqs7m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962487245]
+position = Vector2(0, -70)
+scale = Vector2(1.9648436, 1.046875)
+texture = ExtResource("1_63bx0")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1427942450]
+offset_top = -114.0
+offset_right = 4.0
+offset_bottom = -87.0
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
