@@ -12,7 +12,7 @@ script = ExtResource("1_di2n8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=617025172]
 shape = SubResource("RectangleShape2D_4el5p")
 
-[node name="PrintingTime" type="Timer" parent="." unique_id=936428171]
+[node name="PrintingTime" type="Timer" parent="." unique_id=936428171 groups=["timers"]]
 wait_time = 5.0
 one_shot = true
 

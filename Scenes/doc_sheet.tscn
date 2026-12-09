@@ -1,22 +1,44 @@
 [gd_scene format=3 uid="uid://bpn506cc1h70a"]
 
 [ext_resource type="Script" uid="uid://bu7x6lyq5r88p" path="res://Scripts/doc_sheet.gd" id="1_flx7r"]
-[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="2_lbp2g"]
+[ext_resource type="Texture2D" uid="uid://cjw6bsyqcbs30" path="res://Items/DocSheet.png" id="2_tf4dl"]
+[ext_resource type="Texture2D" uid="uid://bsxc31chssehc" path="res://Items/DocSheetStamped.png" id="3_2yc6b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajbqf"]
-size = Vector2(127.97949, 111.5)
+size = Vector2(96, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yc6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2yc6b")
+}],
+"loop": 1,
+"name": &"stamp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tf4dl")
+}],
+"loop": 1,
+"name": &"unstamp",
+"speed": 5.0
+}]
 
 [node name="DocSheet" type="Area2D" unique_id=947180751]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_flx7r")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1037366062]
-scale = Vector2(1, 1.875)
-texture = ExtResource("2_lbp2g")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=899877673]
 shape = SubResource("RectangleShape2D_ajbqf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=972945791]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_2yc6b")
+animation = &"unstamp"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

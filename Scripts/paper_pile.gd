@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if mouseTouchin and Input.is_action_just_pressed("Lclick") and i > 0:
+	if mouseTouchin and Input.is_action_just_pressed("Lclick") and Variables.isLeftHandEn and i > 0:
 		var doc = docs.instantiate()
 		doc.global_position = self.global_position
 		get_parent().add_child(doc)

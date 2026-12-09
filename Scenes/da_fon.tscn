@@ -10,9 +10,10 @@ script = ExtResource("1_w7i4k")
 scale = Vector2(0.546875, 1)
 texture = ExtResource("1_24l7i")
 
-[node name="SpamsCD" type="Timer" parent="." unique_id=1303086108]
+[node name="SpamsCD" type="Timer" parent="." unique_id=1303086108 groups=["timers"]]
+wait_time = 10.0
 one_shot = true
 
-[node name="CallDur" type="Timer" parent="." unique_id=1658322453]
+[node name="CallDur" type="Timer" parent="." unique_id=1658322453 groups=["timers"]]
 wait_time = 3.0
 one_shot = true

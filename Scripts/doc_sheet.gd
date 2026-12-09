@@ -11,7 +11,7 @@ var z_idx : int = 0
 var disabled : bool
 
 func _ready() -> void:
-	pass
+	$AnimatedSprite2D.play("unstamp")
 
 
 func _process(delta: float) -> void:
@@ -25,16 +25,17 @@ func _process(delta: float) -> void:
 			if (Input.is_action_just_pressed("Eaction") and Variables.isRightHandEn) or (Input.is_action_just_pressed("Qaction") and Variables.isThirdHandEn):
 				if not isStamped:
 					isStamped = true
+					$AnimatedSprite2D.play("stamp")
 	else:
 		follow = false
 		
 	if follow:
 		global_position = global_position.move_toward(mousePos, 50)
 		var tween = get_node(".").create_tween()
-		tween.tween_property($Sprite2D, "scale", Vector2(1.3, 1.3), .1)
+		tween.tween_property($AnimatedSprite2D, "scale", Vector2(3.3, 3.3), .1)
 	else:
 		var tween = get_node(".").create_tween()
-		tween.tween_property($Sprite2D, "scale", Vector2(1, 1), .1)
+		tween.tween_property($AnimatedSprite2D, "scale", Vector2(3, 3), .1)
 	
 	if isStamped and not follow:
 		global_position = global_position.move_toward(Vector2.ZERO, 1)

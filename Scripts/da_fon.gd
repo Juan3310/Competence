@@ -20,7 +20,7 @@ func _ready() -> void:
 	durTimer = $CallDur
 	i.randomize()
 	
-	i = randi_range(1, 5)
+	i = randi_range(10, 25)
 	spamsTimer.wait_time = i
 
 
@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 
 	if spamsTimer.time_left == 0 and s > 0 and canHang:
 		s -= 1
-		i = randi_range(1, 5)
+		i = randi_range(10, 25)
 		spamsTimer.wait_time = i
 		spamsTimer.start()
 		_fon_goes(true)

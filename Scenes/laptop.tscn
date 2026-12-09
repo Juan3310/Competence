@@ -6,6 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqs7m"]
 size = Vector2(248, 54)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwgrw"]
+size = Vector2(55, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_of6gb"]
+size = Vector2(180, 70)
+
 [node name="Laptop" type="Node2D" unique_id=1118389536]
 script = ExtResource("1_bqs7m")
 
@@ -14,6 +20,12 @@ script = ExtResource("1_bqs7m")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=270805240]
 position = Vector2(0, 27)
 shape = SubResource("RectangleShape2D_bqs7m")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=677314127]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=613329139]
+position = Vector2(152.5, 27.5)
+shape = SubResource("RectangleShape2D_gwgrw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962487245]
 position = Vector2(0, -70)
@@ -25,5 +37,23 @@ offset_top = -114.0
 offset_right = 4.0
 offset_bottom = -87.0
 
+[node name="PopupThingy" type="Area2D" parent="." unique_id=374737523]
+position = Vector2(0, -65)
+
+[node name="Popup" type="Sprite2D" parent="PopupThingy" unique_id=1003340593]
+rotation = -1.5446163
+scale = Vector2(0.6298481, 1.4411333)
+texture = ExtResource("1_63bx0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PopupThingy" unique_id=329689080]
+shape = SubResource("RectangleShape2D_of6gb")
+
+[node name="PopCD" type="Timer" parent="." unique_id=564229129 groups=["timers"]]
+wait_time = 5.0
+one_shot = true
+
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Area2D2" to="." method="_on_mouse_pad_hovered"]
+[connection signal="mouse_exited" from="Area2D2" to="." method="_on_mouse_pad_exited"]
+[connection signal="timeout" from="PopCD" to="." method="_on_pop_cd_timeout"]
