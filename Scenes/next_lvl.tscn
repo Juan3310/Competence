@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://coefjk2bp4xx7"]
+
+[ext_resource type="Script" uid="uid://b5k0cl60pq0jn" path="res://Scripts/next_lvl.gd" id="1_6h0x2"]
+[ext_resource type="Texture2D" uid="uid://ss7byg47ns3e" path="res://Items/NextLVL.png" id="2_7h44v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eqlnk"]
+texture = ExtResource("2_7h44v")
+
+[node name="NextLVL" type="Control" unique_id=747955831]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6h0x2")
+
+[node name="Panel" type="Panel" parent="." unique_id=915457200]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_eqlnk")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1287736961]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8107639
+anchor_top = 0.64660496
+anchor_right = 0.8888889
+anchor_bottom = 0.7021605
+offset_left = -166.0
+offset_bottom = 31.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="BoxContainer" unique_id=1426823673]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Play the damn game"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1238871330]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.887
+anchor_top = 0.15400001
+anchor_right = 0.887
+anchor_bottom = 0.15400001
+offset_left = -254.82404
+offset_top = -1.7920074
+offset_right = 4.1759644
+offset_bottom = 319.208
+grow_vertical = 2
+
+[node name="Fon" type="Button" parent="VBoxContainer" unique_id=552396531]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+text = "Fon"
+
+[node name="Printer" type="Button" parent="VBoxContainer" unique_id=942748202]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+text = "Printer"
+
+[node name="Coffee" type="Button" parent="VBoxContainer" unique_id=429320361]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+text = "Coffee"
+
+[node name="Laptop" type="Button" parent="VBoxContainer" unique_id=276178281]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+toggle_mode = true
+text = "Laptop"
+
+[node name="ThirdHand" type="Button" parent="VBoxContainer" unique_id=1827891486]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "Third hand"
+
+[connection signal="pressed" from="BoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="VBoxContainer/Fon" to="." method="_on_fon_toggled"]
+[connection signal="toggled" from="VBoxContainer/Printer" to="." method="_on_printer_toggled"]
+[connection signal="toggled" from="VBoxContainer/Coffee" to="." method="_on_coffee_toggled"]
+[connection signal="toggled" from="VBoxContainer/Laptop" to="." method="_on_laptop_toggled"]
+[connection signal="pressed" from="VBoxContainer/ThirdHand" to="." method="_on_third_hand_pressed"]

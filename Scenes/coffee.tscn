@@ -1,25 +1,24 @@
 [gd_scene format=3 uid="uid://hr1meby51c21"]
 
-[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="1_nj0ql"]
 [ext_resource type="Script" uid="uid://gcnaiu0fop3a" path="res://Scripts/coffee.gd" id="1_oopha"]
+[ext_resource type="Texture2D" uid="uid://bo4gacck5320p" path="res://Items/Coffee.png" id="2_oopha"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oopha"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rhbnc"]
+radius = 64.0
+height = 196.0
 
 [node name="Coffee" type="Node2D" unique_id=2042098347]
 script = ExtResource("1_oopha")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=19366653]
+texture_filter = 1
+scale = Vector2(6, 6)
+texture = ExtResource("2_oopha")
+
 [node name="Area2D" type="Area2D" parent="." unique_id=835198209]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=879460706]
-shape = SubResource("RectangleShape2D_oopha")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=19366653]
-texture = ExtResource("1_nj0ql")
-
-[node name="CD" type="Timer" parent="." unique_id=1972708808]
-wait_time = 20.0
-one_shot = true
+shape = SubResource("CapsuleShape2D_rhbnc")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_mouse_exited"]
-[connection signal="timeout" from="CD" to="." method="_on_cd_timeout"]

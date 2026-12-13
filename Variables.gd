@@ -2,33 +2,29 @@ extends Node
 
 var isRightHandEn : bool = true
 var isLeftHandEn : bool = true
-var isThirdHandEn : bool = true
+var isThirdHandEn : bool = false
 
-var coffee : Node2D
-var coffeeTimer : Timer
-var started := false
+var isPCEn : bool = false
+var isFonEn : bool = false
+var isCofEn : bool = false
+var isPrintEn : bool = false
+var tasks := []
 
-var boostValue : float = 0.8
+var round : int = 0
+
+var gameTimeLen : float = 60
 
 func _ready() -> void:
-	coffee = $/root/Office/Coffee
-	coffeeTimer = $/root/Office/CoffeeBoost
-	coffee.on_coffee.connect(when_on_coffee)
-	coffeeTimer.timeout.connect(on_timeout)
+	tasks = [isPCEn, isFonEn, isCofEn, isPrintEn]
 
 
-func _process(delta: float) -> void:
-	if started == true:
-		for timer in get_tree().get_nodes_in_group("timers"):
-			timer.wait_time *= boostValue
-			print(timer.wait_time)
-		started = false
+func reset():
+	for i in range(tasks.size()):
+		tasks[i] = false
+	isThirdHandEn = false
+	gameTimeLen = 60
+	round = 0
 	
-func when_on_coffee():
-	coffeeTimer.start()
-	started = true
-	
-func on_timeout():
+func boost_end():
 	for timer in get_tree().get_nodes_in_group("timers"):
-		timer.wait_time /= boostValue
-		print(timer.wait_time)
+			timer.wait_time /= 0.8

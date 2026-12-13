@@ -1,51 +1,90 @@
 [gd_scene format=3 uid="uid://dt58clpfgfbo5"]
 
-[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="1_63bx0"]
 [ext_resource type="Script" uid="uid://120xqjw4e2lw" path="res://Scripts/laptop.gd" id="1_bqs7m"]
+[ext_resource type="Texture2D" uid="uid://ca850vhfkele" path="res://Items/HmousePad.png" id="2_4c5gg"]
+[ext_resource type="Texture2D" uid="uid://oyxi3jqfoho" path="res://Items/Laptop.png" id="2_gwgrw"]
+[ext_resource type="Texture2D" uid="uid://q1ctem0557t6" path="res://Items/MousePad.png" id="2_of6gb"]
+[ext_resource type="Texture2D" uid="uid://c7ue5c70c0nvx" path="res://Items/Popup.png" id="3_gwgrw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mr22t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4c5gg")
+}],
+"loop": 1,
+"name": &"H",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_of6gb")
+}],
+"loop": 1,
+"name": &"Unh",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bqs7m"]
-size = Vector2(248, 54)
+size = Vector2(252, 85)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwgrw"]
-size = Vector2(55, 53)
+size = Vector2(90, 93)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_of6gb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_of6gb"]
-size = Vector2(180, 70)
+size = Vector2(18, 18)
 
 [node name="Laptop" type="Node2D" unique_id=1118389536]
+scale = Vector2(2, 2)
 script = ExtResource("1_bqs7m")
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="." unique_id=713616884]
+texture_filter = 1
+position = Vector2(182.5, 35)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_mr22t")
+animation = &"Unh"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962487245]
+texture_filter = 1
+position = Vector2(0, -28)
+scale = Vector2(9, 9)
+texture = ExtResource("2_gwgrw")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=49128433]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=270805240]
-position = Vector2(0, 27)
+position = Vector2(0, 28.5)
 shape = SubResource("RectangleShape2D_bqs7m")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=677314127]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=613329139]
-position = Vector2(152.5, 27.5)
+position = Vector2(182.5, 33.5)
 shape = SubResource("RectangleShape2D_gwgrw")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962487245]
-position = Vector2(0, -70)
-scale = Vector2(1.9648436, 1.046875)
-texture = ExtResource("1_63bx0")
-
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1427942450]
-offset_top = -114.0
-offset_right = 4.0
-offset_bottom = -87.0
+offset_left = 98.5
+offset_top = -131.0
+offset_right = 102.5
+offset_bottom = -104.0
+theme_override_colors/font_color = Color(0.83293515, 0.00014978289, 8.220732e-05, 1)
+theme_override_styles/background = SubResource("StyleBoxEmpty_of6gb")
 
-[node name="PopupThingy" type="Area2D" parent="." unique_id=374737523]
-position = Vector2(0, -65)
+[node name="Popup" type="Sprite2D" parent="." unique_id=1003340593]
+visible = false
+texture_filter = 1
+position = Vector2(-2.9802322e-08, -84.00001)
+scale = Vector2(5, 5)
+texture = ExtResource("3_gwgrw")
 
-[node name="Popup" type="Sprite2D" parent="PopupThingy" unique_id=1003340593]
-rotation = -1.5446163
-scale = Vector2(0.6298481, 1.4411333)
-texture = ExtResource("1_63bx0")
+[node name="PopupThingy" type="Area2D" parent="Popup" unique_id=374737523]
+scale = Vector2(0.16666667, 0.16666667)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PopupThingy" unique_id=329689080]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Popup/PopupThingy" unique_id=329689080]
+position = Vector2(-87, -51)
 shape = SubResource("RectangleShape2D_of6gb")
 
 [node name="PopCD" type="Timer" parent="." unique_id=564229129 groups=["timers"]]

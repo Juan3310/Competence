@@ -1,30 +1,18 @@
 extends Node2D
 
 var docs : PackedScene = load("res://Scenes/doc_sheet.tscn")
-var currDoc
 
 var mouseTouchin : bool
 
-var i = RandomNumberGenerator.new()
-
-func _ready() -> void:
-	i.randomize()
-	i = 7
-
-	var doc = docs.instantiate()
-	doc.global_position = self.global_position
-	get_parent().add_child.call_deferred(doc)
-	currDoc = doc
-	
-	
+var i : int
 
 
 func _process(_delta: float) -> void:
 	if mouseTouchin and Input.is_action_just_pressed("Lclick") and Variables.isLeftHandEn and i > 0:
 		var doc = docs.instantiate()
+		doc.add_to_group("Sheets")
 		doc.global_position = self.global_position
 		get_parent().add_child(doc)
-		currDoc = doc
 		i -= 1
 	
 	if i <= 0:

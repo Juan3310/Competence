@@ -2,29 +2,102 @@
 
 [ext_resource type="Script" uid="uid://gxcbh1303nap" path="res://Scripts/office.gd" id="1_cumm5"]
 [ext_resource type="PackedScene" uid="uid://lug537ho3lvf" path="res://Scenes/paper_pile.tscn" id="2_2jlrf"]
+[ext_resource type="Texture2D" uid="uid://cmi0vxkwxhsdu" path="res://Items/ofis.png" id="2_4luf0"]
+[ext_resource type="Texture2D" uid="uid://bxm7pi6jh01o2" path="res://Items/CoffeeStand.png" id="2_eqlnk"]
 [ext_resource type="PackedScene" uid="uid://c8nn3e52ydx80" path="res://Scenes/da_fon.tscn" id="3_7xo7e"]
 [ext_resource type="PackedScene" uid="uid://btce0oabcfihr" path="res://Scenes/printer.tscn" id="4_eqlnk"]
 [ext_resource type="PackedScene" uid="uid://dt58clpfgfbo5" path="res://Scenes/laptop.tscn" id="5_2jlrf"]
 [ext_resource type="PackedScene" uid="uid://hr1meby51c21" path="res://Scenes/coffee.tscn" id="6_7xo7e"]
+[ext_resource type="Texture2D" uid="uid://bhi2e13boqlay" path="res://Items/Lose.png" id="8_2vylc"]
+[ext_resource type="Texture2D" uid="uid://cmf6xhmos56br" path="res://Items/Win.png" id="8_o84nh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4luf0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_2vylc")
+}],
+"loop": 1,
+"name": &"Lose",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_o84nh")
+}],
+"loop": 1,
+"name": &"Win",
+"speed": 5.0
+}]
 
 [node name="Office" type="Node2D" unique_id=804847829]
 script = ExtResource("1_cumm5")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=566112754]
+texture_filter = 1
+position = Vector2(575.99994, 323.99997)
+scale = Vector2(31.999998, 32.4)
+texture = ExtResource("2_4luf0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1901777581]
+texture_filter = 1
+position = Vector2(179, 170)
+scale = Vector2(6, 6)
+texture = ExtResource("2_eqlnk")
+
+[node name="CoffeeProgress" type="Label" parent="Sprite2D" unique_id=473986405]
+offset_left = -4.9999995
+offset_top = -14.0
+offset_right = 5.0000005
+offset_bottom = 9.0
+
 [node name="PaperPile" parent="." unique_id=1454791791 instance=ExtResource("2_2jlrf")]
-position = Vector2(123, 376)
+position = Vector2(120, 450)
 
 [node name="DaFon" parent="." unique_id=1380219836 instance=ExtResource("3_7xo7e")]
-position = Vector2(935, 715)
+position = Vector2(935, 750)
 
 [node name="Printer" parent="." unique_id=320894439 instance=ExtResource("4_eqlnk")]
-position = Vector2(1116, 82)
+position = Vector2(1039, 112)
 
 [node name="Laptop" parent="." unique_id=1118389536 instance=ExtResource("5_2jlrf")]
-position = Vector2(579, 146)
+position = Vector2(586, 295)
 
 [node name="Coffee" parent="." unique_id=2042098347 instance=ExtResource("6_7xo7e")]
-position = Vector2(88, 79)
+position = Vector2(185, 105)
 
-[node name="CoffeeBoost" type="Timer" parent="." unique_id=1180956244]
-wait_time = 10.0
+[node name="CoffeeBoost" type="Timer" parent="." unique_id=1180956244 groups=["timers"]]
+wait_time = 30.0
 one_shot = true
+
+[node name="CoffeeCD" type="Timer" parent="." unique_id=1544513440 groups=["timers"]]
+wait_time = 6.0
+one_shot = true
+
+[node name="Node" type="Node2D" parent="." unique_id=1730481415]
+position = Vector2(1030, 450)
+
+[node name="Win" type="AnimatedSprite2D" parent="." unique_id=933088237]
+texture_filter = 1
+position = Vector2(588, 145)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_4luf0")
+animation = &"Lose"
+
+[node name="GameTime" type="Timer" parent="." unique_id=1201529105]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=513888018]
+offset_left = 712.0
+offset_top = 234.0
+offset_right = 820.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0.97704786, 0, 0.2983306, 1)
+horizontal_alignment = 1
+uppercase = true
+
+[connection signal="queue_new" from="Coffee" to="." method="_on_coffee_queue_new"]
+[connection signal="timeout" from="CoffeeBoost" to="." method="_on_coffee_boost_timeout"]
+[connection signal="timeout" from="CoffeeCD" to="." method="_on_coffee_cd_timeout"]

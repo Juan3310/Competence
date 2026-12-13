@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ctmv3hmr6b3m"]
+
+[ext_resource type="Script" uid="uid://cdr4wkoa4bdri" path="res://Scripts/menu.gd" id="1_1rerr"]
+
+[node name="Menu" type="Control" unique_id=940226997]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1rerr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1919294876]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=296247129]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.41319445
+anchor_top = 0.34567901
+anchor_right = 0.5868056
+anchor_bottom = 0.654321
+offset_bottom = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=1464771384]
+layout_mode = 2
+size_flags_vertical = 2
+text = "WORK"
+
+[node name="Tutorial" type="Button" parent="VBoxContainer" unique_id=246323973]
+layout_mode = 2
+size_flags_vertical = 6
+text = "LEARN"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=392353566]
+layout_mode = 2
+size_flags_vertical = 10
+text = "SLACK"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

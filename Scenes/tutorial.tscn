@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://x7wcpjtlhbmy"]
+
+[ext_resource type="Script" uid="uid://ba4rxtq4coulv" path="res://Scripts/tutorial.gd" id="1_ka2pi"]
+
+[node name="Control" type="Control" unique_id=1878311956]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ka2pi")
+
+[node name="Panel" type="Panel" parent="." unique_id=597377426]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1903457867]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 515.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2023351200]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1873446661]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Stamping documents"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/Label" unique_id=1496113629]
+layout_mode = 0
+offset_right = 349.0
+offset_bottom = 100.0
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Label/VBoxContainer" unique_id=2014508284]
+layout_mode = 2
+size_flags_vertical = 10
+text = "To do this task you have to hold a document
+ with the LMB and stamp it with E."
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1137566656]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Calling clients"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/Label2" unique_id=1033431486]
+layout_mode = 0
+offset_right = 416.0
+offset_bottom = 123.0
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Label2/VBoxContainer" unique_id=1709524110]
+layout_mode = 2
+size_flags_vertical = 10
+text = "You can control your phone using Space,
+ but having it up will disable your
+ right hand (E and R).
+ To call a client you need to R while the phone is up."
+
+[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1373305230]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Printing documents"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/Label3" unique_id=99873066]
+layout_mode = 0
+offset_right = 283.0
+offset_bottom = 72.0
+scale = Vector2(1.0043533, 1)
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Label3/VBoxContainer" unique_id=1636030266]
+layout_mode = 2
+size_flags_vertical = 10
+text = "To use the printer you need to hover
+ a document over it and R."
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=681512590]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1292942515]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Using the laptop"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2/Label" unique_id=463359058]
+layout_mode = 0
+offset_right = 391.0
+offset_bottom = 239.0
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/Label/VBoxContainer" unique_id=2125997751]
+layout_mode = 2
+size_flags_vertical = 10
+text = "To work on the laptop you need to hold
+ RMB over it's keyboard.
+Ad popups may appear and will stop your 
+progress, 
+so you need to click 
+on the mouse to enter the laptop, 
+and then close the popup with RMB to be able
+ to continue."
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=88614858]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Coffee"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2/Label2" unique_id=649928650]
+layout_mode = 0
+offset_right = 416.0
+offset_bottom = 156.0
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/Label2/VBoxContainer" unique_id=1496850119]
+layout_mode = 2
+size_flags_vertical = 10
+text = "Drinkiing a coffee (LMB), 
+will speed up every timer in the game
+ for a limited time, 
+allowing you to complete tasks faster, 
+but face faster threats."
+
+[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=719744155]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Third hand"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2/Label3" unique_id=838213140]
+layout_mode = 0
+offset_right = 366.0
+offset_bottom = 180.0
+scale = Vector2(1.0043533, 1)
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer2/Label3/VBoxContainer" unique_id=704245880]
+layout_mode = 2
+size_flags_vertical = 10
+text = "The third hand introduces more buttons, 
+so it's harder to master, 
+but it allows you to get past mortal limitations. 
+You can  perform \"left buttons\" actions with Q, 
+and \"right buttons\" with W, 
+provided the hand is free."
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=1575588157]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3" unique_id=390714066]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Face it"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer3/Label" unique_id=1585091384]
+layout_mode = 0
+offset_right = 391.0
+offset_bottom = 55.0
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3/Label/VBoxContainer" unique_id=620100422]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Pure dread and oblivion."
+horizontal_alignment = 1
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=978118933]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="BoxContainer" unique_id=409263232]
+layout_mode = 2
+text = "<<<Menu"
+
+[connection signal="pressed" from="BoxContainer/Button" to="." method="_on_button_pressed"]

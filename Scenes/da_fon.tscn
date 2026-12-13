@@ -1,19 +1,52 @@
 [gd_scene format=3 uid="uid://c8nn3e52ydx80"]
 
-[ext_resource type="Texture2D" uid="uid://d2b1a3eg4ckuk" path="res://icon.svg" id="1_24l7i"]
 [ext_resource type="Script" uid="uid://b4o3uefeyqsvw" path="res://Scripts/da_fon.gd" id="1_w7i4k"]
+[ext_resource type="Texture2D" uid="uid://t5rloyt6kvgk" path="res://Items/FonClient.png" id="2_8ukd8"]
+[ext_resource type="Texture2D" uid="uid://csmv1m34ain87" path="res://Items/FonMain.png" id="3_hxe8s"]
+[ext_resource type="Texture2D" uid="uid://b7f64xosjrm20" path="res://Items/FonSpam.png" id="4_65vo3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wxv36"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8ukd8")
+}],
+"loop": 1,
+"name": &"Clint",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_hxe8s")
+}],
+"loop": 1,
+"name": &"Main",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_65vo3")
+}],
+"loop": 1,
+"name": &"Spam",
+"speed": 5.0
+}]
 
 [node name="DaFon" type="Node2D" unique_id=1380219836]
 script = ExtResource("1_w7i4k")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1115797036]
-scale = Vector2(0.546875, 1)
-texture = ExtResource("1_24l7i")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1677549900]
+texture_filter = 1
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_wxv36")
+animation = &"Clint"
 
 [node name="SpamsCD" type="Timer" parent="." unique_id=1303086108 groups=["timers"]]
 wait_time = 10.0
 one_shot = true
 
 [node name="CallDur" type="Timer" parent="." unique_id=1658322453 groups=["timers"]]
-wait_time = 3.0
+wait_time = 6.0
 one_shot = true
+
+[connection signal="timeout" from="CallDur" to="." method="_on_call_dur_timeout"]
